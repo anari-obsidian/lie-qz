@@ -4,6 +4,7 @@ date: 2026-11-29
 tags:
   - macos
   - dotfiles
+  - yadm
   - ai-agent
   - antigravity
   - gemini
@@ -24,7 +25,7 @@ draft: false
 | 분류 | 대표 경로 | 성격 | 정리 가능 여부 |
 | :--- | :--- | :--- | :--- |
 | **시스템 · 인증** | `~/.ssh`, `~/.gitconfig`, `~/.zshrc`, `~/.gemini/oauth_creds.json` | 보안 키·쉘·계정 인증 | **삭제 금지** |
-| **표준 설정 (XDG)** | `~/.config/` (`chezmoi`, `gh`, `uv`, `git` 등) | 도구별 사용자 설정 | 설정 백업 후 관리 |
+| **표준 설정 (XDG)** | `~/.config/` (`zed`, `gh`, `uv`, `git` 등) | 도구별 사용자 설정 | 설정 백업 후 관리 |
 | **AI 에이전트** | `~/.gemini`, `~/.claude`, `~/.codex`, `~/.antigravity`, `~/.ollama` | 규칙 + 플러그인 + 대화·모델 데이터 | 규칙/인증 보존, `tmp`·`cache`·미사용 모델 정리 |
 | **캐시 · 런타임** | `~/.cache/` (`uv`, `huggingface`, `lm-studio`), `~/.npm`, `~/.local/` | 다운로드 캐시·임시 바이너리 | **주기적 정리 대상** |
 
@@ -67,6 +68,6 @@ AI 도구마다 **행동 규칙(자연어 지침)**과 **도구 환경 설정(JS
 
 ## 4. 지속 가능한 홈 디렉토리 관리 원칙
 
-1. **진짜 설정만 `chezmoi`로 버전 관리**: `.zshrc`, `.gitconfig`, `GEMINI.md`, `CLAUDE.md`, `AGENTS.md`처럼 보존할 파일만 추적하면 나머지를 과감히 정리할 수 있다.
+1. **진짜 설정만 `yadm`으로 버전 관리**: `.zshrc`, `.gitconfig`, `GEMINI.md`, `CLAUDE.md`, `AGENTS.md`처럼 보존할 파일만 추적하고, macOS·WSL 차이가 있는 파일은 `##os.Darwin` / `##os.Linux`로 분기하면 나머지를 과감히 정리할 수 있다.
 2. **XDG 환경변수 선언**: `~/.zshenv`나 `~/.zshrc`에 `XDG_CONFIG_HOME`, `XDG_CACHE_HOME`, `XDG_DATA_HOME`, `XDG_STATE_HOME`을 지정해 홈 루트 오염을 줄인다.
 3. **월 1회 경량 정리 루틴**: `uv cache clean`, `npm cache clean`, `brew cleanup`, AI 도구 임시 폴더(`~/.gemini/tmp`, `~/.codex/.tmp`) 정리와 로컬 LLM 모델 점검을 정기적으로 수행한다.
