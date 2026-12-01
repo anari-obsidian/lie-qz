@@ -47,7 +47,7 @@ export const PageTitle = () => {
 
   Component.css = `
 .page-title {
-  margin: -0.5rem 0 0 0;
+  margin: -2.25rem 0 0 0;
   line-height: 0;
   width: 100%;
 }
