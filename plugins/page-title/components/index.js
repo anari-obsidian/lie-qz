@@ -29,15 +29,15 @@ export const PageTitle = () => {
               class: "page-title-logo page-title-logo--light",
               src: `${baseDir}/static/logo-light.png`,
               alt: title,
-              width: 224,
-              height: 74,
+              width: 218,
+              height: 44,
             }),
             jsx("img", {
               class: "page-title-logo page-title-logo--dark",
               src: `${baseDir}/static/logo-dark.png`,
               alt: title,
-              width: 224,
-              height: 74,
+              width: 218,
+              height: 44,
             }),
           ],
         }),
@@ -47,26 +47,24 @@ export const PageTitle = () => {
 
   Component.css = `
 .page-title {
-  margin: 0;
+  margin: -0.5rem 0 0 0;
   line-height: 0;
+  width: 100%;
 }
 
 .page-title a {
-  display: inline-flex;
-  align-items: center;
-  max-width: 100%;
+  display: block;
+  width: 100%;
 }
 
 .page-title-logo-wrap {
-  display: inline-flex;
-  align-items: center;
-  max-width: 100%;
+  display: block;
+  width: 100%;
 }
 
 .page-title-logo {
   display: block;
   width: 100%;
-  max-width: 196px;
   height: auto;
   object-fit: contain;
   margin: 0;
@@ -90,9 +88,21 @@ export const PageTitle = () => {
 }
 
 @media all and (max-width: 800px) {
+  .page-title {
+    margin: 0;
+    width: auto;
+  }
+
+  .page-title a,
+  .page-title-logo-wrap {
+    display: inline-flex;
+    align-items: center;
+    width: auto;
+  }
+
   .page-title-logo {
     width: auto;
-    height: 2rem;
+    height: 1.5rem;
   }
 }
 `
