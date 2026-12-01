@@ -1,0 +1,28 @@
+{
+  "name": "page-title",
+  "version": "0.1.0",
+  "type": "module",
+  "description": "Custom PageTitle logo component with light and dark theme variants.",
+  "exports": {
+    ".": "./index.js",
+    "./components": "./components/index.js"
+  },
+  "quartz": {
+    "name": "page-title",
+    "displayName": "Page Title Logo",
+    "category": "component",
+    "version": "1.0.0",
+    "quartzVersion": ">=5.0.0",
+    "defaultOrder": 10,
+    "defaultEnabled": true,
+    "components": {
+      "PageTitle": {
+        "displayName": "Page Title Logo",
+        "description": "Site logo image in the sidebar that adapts to light and dark mode.",
+        "version": "1.0.0",
+        "defaultPosition": "left",
+        "defaultPriority": 10
+      }
+    }
+  }
+}

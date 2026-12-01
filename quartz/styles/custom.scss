@@ -108,3 +108,11 @@ article span[alt*="center"] img {
 .recent-notes > h3 {
   display: none;
 }
+
+body[data-slug="index"] .center > hr {
+  display: none;
+}
+
+body[data-slug="index"] .page-footer {
+  margin-top: 0;
+}
